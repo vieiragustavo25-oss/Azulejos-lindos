@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="stylesheet" href="siri.css"
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Azulejados <3 </h1>
+        </div>
+        <nav class="menu">
+          <a href="carrin.html">Ver Carrinho</a></li>
+        </nav>
+    </header>
+
+    <main class="produtos-container">
+
+    <br><br>
+        <div class="produto-card">
+            <div class="produto-imagem">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv6i1mt0RpW4LfEWTzdWL_hqnmvPglqGJ6ON1V3zIfFQ&s=10" alt="Imagem do Produto 1">
+            </div>
+            <h2 class="produto-nome">Azulejo coisado</h2>
+            <p class="produto-preco">R$ 99,90</p>
+            <button class="btn-carrinho" data-id="1" data-nome="Azulejo coisado" data-preco="99.90">Adicionar ao Carrinho</button>
+        </div>
+
+    <br><br>
+
+        <div class="produto-card">
+            <div class="produto-imagem">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTugnkn209hFcSriEJRkdVDqJtdDPX0emoWth7xNeJdYQ&s=10" alt="Imagem do Produto 2">
+            </div>
+            <h2 class="produto-nome">azulejo verdinho fofo kawaiii UwU</h2>
+            <p class="produto-preco">R$ 149,90</p>
+            <button class="btn-carrinho" data-id="2" data-nome="Nome do Produto 2" data-preco="149.90">Adicionar ao Carrinho</button>
+        </div>
+
+    </main>
+
+    <script>
+        const botoes = document.querySelectorAll('.btn-carrinho');
+
+        botoes.forEach(botao => {
+            botao.addEventListener('click', () => {
+
+                const id = botao.getAttribute('data-id');
+                const nome = botao.getAttribute('data-nome');
+                const preco = parseFloat(botao.getAttribute('data-preco'));
+
+                let carrinho = JSON.parse(localStorage.getItem('meuCarrinho')) || [];
+
+
+                const produtoExistente = carrinho.find(item => item.id === id);
+
+                if (produtoExistente) {
+                    produtoExistente.quantidade += 1;
+                } else {
+                    carrinho.push({ id, nome, preco, quantidade: 1 });
+                }
+
+
+                localStorage.setItem('meuCarrinho', JSON.stringify(carrinho));
+
+                alert(`${nome} foi adicionado ao carrinho!`);
+            });
+        });
+    </script>
+</body>
+</html>

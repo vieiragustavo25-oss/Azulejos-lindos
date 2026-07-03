@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho</title>
+    <link rel="stylesheet" href="siri.css">
+    <style>
+        .carrinho-lista {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .item-carrinho {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+        }
+        .btn-limpar {
+            background-color: #ff3b30;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>MeuSite - Carrinho</h1>
+        </div>
+        <nav class="menu">
+            <a href="index.html">Voltar para a Loja</a>
+        </nav>
+    </header>
+
+    <main class="carrinho-lista">
+        <h2>Seus Itens:</h2>
+        <div id="itens-container"></div>
+        <div class="total" id="preco-total">Total: R$ 0,00</div>
+        <button class="btn-carrinho btn-limpar" id="limpar-cart">Limpar Carrinho</button>
+        <button class="btn-carrinho btn-limpar" onclick="myFunction()" >Finalizar a Compra</button>
+    </main>
+
+    <script>
+        const container = document.getElementById('itens-container');
+        const txtTotal = document.getElementById('preco-total');
+        const btnLimpar = document.getElementById('limpar-cart');
+
+        function renderizarCarrinho() {
+            let carrinho = JSON.parse(localStorage.getItem('meuCarrinho')) || [];
+            container.innerHTML = '';
+            let totalGeral = 0;
+
+            if (carrinho.length === 0) {
+                container.innerHTML = '<p>Seu carrinho está vazio.</p>';
+                txtTotal.innerText = 'Total: R$ 0,00';
+                return;
+            }
+
+            carrinho.forEach(item => {
+                const subtotal = item.preco * item.quantidade;
+                totalGeral += subtotal;
+
+                container.innerHTML += `
+                    <div class="item-carrinho">
+                        <span>${item.nome} (x${item.quantidade})</span>
+                        <span>R$ ${subtotal.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                `;
+            });
+
+            txtTotal.innerText = `Total: R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
+        }
+function myFunction(){
+    alert("Compra finalizada!");
+}
+        btnLimpar.addEventListener('click', () => {
+            localStorage.removeItem('meuCarrinho');
+            renderizarCarrinho();
+        });
+
+        renderizarCarrinho();
+    </script>
+</body>
+</html>
